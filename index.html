@@ -42,5 +42,39 @@
 <br>
 <a href="mod4-teht7/7.html" target="_blank">Linkki tehtävä 7</a>
 <br>
+<h3>Python Flask -palvelin</h3>
+<a href="Python kaantaja/app.py" target="_blank">Python flask</a>
+<br>
+<p>en ole nyt mitenkään varma miten tuo pitäisi palauttaa. Sain toimimaan omalla selaimelle. Niin laitan tiedostot tuohon palautus kentään.</p>
+<pre>from flask import Flask, jsonify 
+import json
+from pathlib import Path
+app = Flask(__name__)
+
+@app.route('/translate/<word>')
+def translate(word):
+
+    dictionary_path = Path(__file__).parent / 'dictionary.json'
+    with open(dictionary_path, 'r', encoding='utf-8') as file:
+        dictionary = json.load(file)
+        
+    word = word.lower()
+
+    if word in dictionary:
+        return jsonify({
+            "English": word,
+            "Finnish": dictionary[word]
+        })
+
+    else:
+        return jsonify({
+        "error": "Word not found"
+        }), 404
+
+    
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=3000, debug=True)</pre>
+<a href="Python kaantaja/dictionary.json" target="_blank">json</a>
+<br>
 </body>
 </html>
